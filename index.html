@@ -1,5 +1,16 @@
 <!doctype html>
-<html lang="zh-CN" data-state="sealed" data-palette="rose" data-morph="heart" style="--accent: #e6a3bb;" class=""><head>
+<html lang="zh-CN" data-state="sealed" data-palette="rose" data-morph="heart" style="--accent: #e6a3bb;" class=""><head><script>
+window.__gravityEarlyOpen=false;
+document.addEventListener("pointerup",function(event){
+  try{
+    if(document.documentElement.dataset.state!=="sealed")return;
+    var target=event.target;
+    if(!target||!target.closest)return;
+    if(target.closest("#customize,#sound,dialog,a,input,button:not(#open-heart)"))return;
+    window.__gravityEarlyOpen=true;
+  }catch(error){}
+},true);
+</script>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100d13"><meta name="description" content="一颗会回应触碰的爱心，一封只想写给你的信。">
 <title>引力之心 · 有些话，只想对你说</title>
 <meta property="og:title" content="引力之心 · 有些话，只想对你说">
@@ -299,7 +310,7 @@ function applyGift(){gift.to=String(gift.to||defaults.to).trim().slice(0,20);gif
 function showLetter(){openHeart();resetEnding();$('letter-dialog').showModal();$('close-letter').focus({preventScroll:true});holding=false;hold=0;}
 function closeLetter(){if($('letter-dialog').open)$('letter-dialog').close();$('read-letter').focus({preventScroll:true});}
 function notify(message){clearTimeout(statusTimer);$('status').textContent=message;statusTimer=setTimeout(()=>$('status').textContent='',4500);}
-$('open-heart').addEventListener('click',openHeart);$('read-letter').addEventListener('click',showLetter);$('close-letter').addEventListener('click',closeLetter);$('replay-heart').addEventListener('click',()=>{closeLetter();burstAt=performance.now();burstPower=.8;releaseName();});
+$('open-heart').addEventListener('click',openHeart);$('heart').addEventListener('pointerup',()=>{if(state==='sealed')openHeart();});$('read-letter').addEventListener('click',showLetter);$('close-letter').addEventListener('click',closeLetter);$('replay-heart').addEventListener('click',()=>{closeLetter();burstAt=performance.now();burstPower=.8;releaseName();});
 $('customize').addEventListener('click',()=>{$('to-input').value=gift.to;$('from-input').value=gift.from;$('message-input').value=gift.message;$('editor-error').textContent='';openContentEditor();$('editor').showModal()});$('close-editor').addEventListener('click',()=>$('editor').close());
 function readEditor(){if(photoJobs){$('editor-error').textContent='照片还在整理中，请稍等一下。';return false;}const message=$('message-input').value.trim();if(!message){$('editor-error').textContent='先写下想对那个人说的话吧。';$('message-input').focus();return false;}const reasons=$('reasons-input').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!reasons.length||reasons.length>100||reasons.some(s=>s.length>40)){$('editor-error').textContent='请输入 1 到 100 个优点词，每个不超过 40 个字。';$('reasons-input').focus();return false;}$('editor-error').textContent='';saveGalleryCaptionEditor();gift={...gift,reasons,memories:readMemoryEditor(),closing:$('closing-input').value.trim(),to:$('to-input').value.trim()||defaults.to,from:$('from-input').value.trim()||defaults.from,message,palette};applyGift();return true;}
 $('editor-form').addEventListener('submit',e=>{e.preventDefault();if(readEditor()){$('editor').close();showLetter()}});
@@ -1420,7 +1431,7 @@ const literaryFontReady=document.fonts?Promise.all([document.fonts.load('400 40p
  refresh();
 }).catch(()=>{}):Promise.resolve();
 // End embedded Chinese typography.
-root.dataset.state='sealed';delete root.dataset.journey;delete root.dataset.rose;$('rose-view').hidden=true;document.querySelector('main').inert=false;$('journey-view').hidden=true;delete root.dataset.arrival;root.dataset.morph='heart';delete root.dataset.ending;$('ending-panel').hidden=true;$('memory-orbit').hidden=true;applyGift();resize();start();
+root.dataset.state='sealed';delete root.dataset.journey;delete root.dataset.rose;$('rose-view').hidden=true;document.querySelector('main').inert=false;$('journey-view').hidden=true;delete root.dataset.arrival;root.dataset.morph='heart';delete root.dataset.ending;$('ending-panel').hidden=true;$('memory-orbit').hidden=true;applyGift();resize();start();if(window.__gravityEarlyOpen){window.__gravityEarlyOpen=false;requestAnimationFrame(openHeart);}
 })();
 </script>
 
